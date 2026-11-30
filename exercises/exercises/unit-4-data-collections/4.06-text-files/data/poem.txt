@@ -1,0 +1,3 @@
+code is poetry
+written for machines
+and read by people
