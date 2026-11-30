@@ -1,0 +1,84 @@
+# AP CSA Practice
+
+Free, open-source Java practice for **AP Computer Science A**, covering **every topic of all 4 units** in the College Board course framework (effective fall 2025). Each exercise comes with automatic tests, so students get instant feedback.
+
+*AP Bilgisayar Bilimi A dersinin 4 ünitesindeki tüm konuları kapsayan, otomatik testli, ücretsiz ve açık kaynak Java alıştırmaları.*
+
+Made by a high school CS teacher at SEV American College, Istanbul. Teachers and students are welcome to use, adapt and contribute.
+
+**26 exercises** · plain Java (no build tools) · English + Turkish
+
+### Unit 1 – Using Objects and Methods
+
+| Topics | Exercise | Concepts |
+|---|---|---|
+| 1.1–1.3 | [Time Calculator](exercises/unit-1-using-objects-and-methods/1.02-expressions) | variables, int/double, `/` and `%`, String concatenation |
+| 1.4–1.6 | [Input and Casting](exercises/unit-1-using-objects-and-methods/1.04-input-and-casting) | `Scanner` input, casting, compound assignment (`+=`, `++`) |
+| 1.7–1.10 | [Temperature](exercises/unit-1-using-objects-and-methods/1.09-temperature) | method signatures, parameters, return values, calling class methods |
+| 1.11 | [Math Class](exercises/unit-1-using-objects-and-methods/1.11-math-class) | `Math.sqrt`, `Math.pow`, `Math.abs`, `Math.random` |
+| 1.12–1.14 | [Using Objects](exercises/unit-1-using-objects-and-methods/1.12-objects) | creating objects with `new`, calling instance methods, `null` |
+| 1.15 | [String Methods](exercises/unit-1-using-objects-and-methods/1.15-strings) | `length`, `substring`, `indexOf`, `equals`, `compareTo`, `toUpperCase` |
+
+### Unit 2 – Selection and Iteration
+
+| Topics | Exercise | Concepts |
+|---|---|---|
+| 2.1–2.4 | [Grades and Leap Years](exercises/unit-2-selection-and-iteration/2.03-if-statements) | boolean expressions, `if`/`else if`/`else`, nested ifs |
+| 2.5–2.6 | [Compound Booleans](exercises/unit-2-selection-and-iteration/2.05-compound-booleans) | `&&`, `\|\|`, `!`, short-circuit evaluation, De Morgan's laws |
+| 2.7 | [Digit Sum](exercises/unit-2-selection-and-iteration/2.07-while-loops) | `while` loops, `% 10` and `/ 10` |
+| 2.8–2.9 | [For Loops](exercises/unit-2-selection-and-iteration/2.08-for-loops) | `for` loops, accumulators, counting, early return |
+| 2.10 | [String Algorithms](exercises/unit-2-selection-and-iteration/2.10-string-algorithms) | traversing a String with a loop, `substring`, building a new String |
+| 2.11–2.12 | [Nested Loops](exercises/unit-2-selection-and-iteration/2.11-nested-loops) | nested iteration, building patterns, counting loop executions (run-time analysis) |
+
+### Unit 3 – Class Creation
+
+| Topics | Exercise | Concepts |
+|---|---|---|
+| 3.1–3.5 | [Bank Account](exercises/unit-3-class-creation/3.03-bank-account) | instance variables, constructors, accessors, mutators, encapsulation |
+| 3.6 | [Fraction](exercises/unit-3-class-creation/3.06-fraction) | passing and returning object references, creating new objects in methods, `toString` |
+| 3.7–3.8 | [Student IDs](exercises/unit-3-class-creation/3.07-static-members) | `static` variables and methods, scope, `public` vs `private` |
+| 3.9 | [Point and this](exercises/unit-3-class-creation/3.09-this-keyword) | `this` to refer to instance variables and the current object, passing `this` |
+
+### Unit 4 – Data Collections
+
+| Topics | Exercise | Concepts |
+|---|---|---|
+| 4.1–4.4 | [Array Basics](exercises/unit-4-data-collections/4.03-array-basics) | creating arrays, indexing, `length`, standard and enhanced `for` traversals |
+| 4.5 | [Array Algorithms](exercises/unit-4-data-collections/4.05-array-algorithms) | standard algorithms: duplicates, sorted check, shift/rotate, pairs of elements |
+| 4.6 | [Reading Text Files](exercises/unit-4-data-collections/4.06-text-files) | `File`, `Scanner(File)`, `hasNext`, `nextInt`, `nextLine`, `throws IOException` |
+| 4.7–4.9 | [Score Stats with ArrayList](exercises/unit-4-data-collections/4.08-arraylist-basics) | wrapper classes (`Integer`, `Double`), autoboxing, `ArrayList` methods and traversals |
+| 4.10 | [ArrayList Algorithms](exercises/unit-4-data-collections/4.10-arraylist-algorithms) | removing while traversing, inserting at an index, building lists |
+| 4.11–4.13 | [2D Arrays: Seating Chart](exercises/unit-4-data-collections/4.11-2d-arrays) | creating 2D arrays, row-major and column-major traversal, 2D algorithms |
+| 4.14 | [Linear and Binary Search](exercises/unit-4-data-collections/4.14-searching) | linear search, binary search, counting comparisons |
+| 4.15 | [Selection and Insertion Sort](exercises/unit-4-data-collections/4.15-sorting) | selection sort, insertion sort, swapping, tracing passes |
+| 4.16 | [Recursion](exercises/unit-4-data-collections/4.16-recursion) | base case, recursive call, tracing the call stack |
+| 4.17 | [Recursive Binary Search and Merge Sort](exercises/unit-4-data-collections/4.17-recursive-search-sort) | recursive binary search, merge sort, divide and conquer |
+
+## How to use (students) / Nasıl kullanılır
+
+1. Open an exercise folder and read its `README.md`.
+2. Fill in every `// TODO` in the `.java` file.
+3. Run the tests from inside that folder:
+
+```bash
+javac *.java
+java <ClassName>Test
+```
+
+> 💡 No Java installed? On GitHub, click **Code → Codespaces → Create codespace** to code in the browser.
+
+## For teachers / Öğretmenler için
+
+- Reference solutions are in [`solutions/`](solutions), with the same folder layout. Leave this folder out of the copy you give to students if you prefer.
+- Exercises follow the course framework order, so you can assign them week by week.
+- Every solution is checked automatically on each change (GitHub Actions → `run-tests.sh`).
+
+## Contributing / Katkıda bulunma
+
+New exercises, Turkish translations, and bug fixes are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). Free to use in any classroom.
+
+*AP is a registered trademark of the College Board, which is not affiliated with and does not endorse this project.*
