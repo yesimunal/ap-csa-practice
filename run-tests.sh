@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# Checks every reference solution against its exercise's tests.
+# Checks every reference solution against its tests (exercises and FRQs).
 fail=0
-for dir in exercises/*/*/; do
-  rel=${dir#exercises/}
+check() {   # $1 = folder with tests, $2 = folder with solution files
   tmp=$(mktemp -d)
-  cp -r "$dir". "$tmp"/
-  cp "solutions/$rel"*.java "$tmp"/
+  cp -r "$1". "$tmp"/
+  cp "$2"*.java "$tmp"/
   test=$(basename "$(ls "$tmp"/*Test.java)" .java)
-  echo "== $rel =="
+  echo "== $1 =="
   if ! (cd "$tmp" && javac *.java && java "$test"); then
     fail=1
   fi
   rm -rf "$tmp"
-done
+}
+for dir in exercises/*/*/; do check "$dir" "solutions/${dir#exercises/}"; done
+for dir in frq/*/; do check "$dir" "solutions/$dir"; done
 if [ $fail -ne 0 ]; then echo "SOME TESTS FAILED"; fi
 exit $fail

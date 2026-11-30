@@ -1,14 +1,79 @@
 # AP CSA Practice
 
-Free, open-source Java practice for **AP Computer Science A**, covering **every topic of all 4 units** in the College Board course framework (effective fall 2025). Each exercise comes with automatic tests, so students get instant feedback.
+A free, complete, open-source course for **AP Computer Science A**. It follows the College Board course framework that took effect in fall 2025 (Units 1–4, Topics 1.1–4.17) and prepares you for both sections of the exam.
 
-*AP Bilgisayar Bilimi A dersinin 4 ünitesindeki tüm konuları kapsayan, otomatik testli, ücretsiz ve açık kaynak Java alıştırmaları.*
+| What's inside | How much |
+|---|---|
+| 📖 [Lessons](lessons) – every exam topic explained with examples and exam traps | 4 units, 53 topics |
+| 💻 [Coding exercises](exercises) with automatic tests | 26 exercises |
+| 📝 [Multiple-choice practice](mcq) with explained answers | 42 questions |
+| ✍️ [Free-response practice](frq) in the 4 official question types, with scoring guidelines | 8 FRQs |
+| 🗓️ [Study plan](STUDY-PLAN.md) – full-year and 6-week review schedules, exam strategy | |
+| 🧾 [Java cheat sheet](lessons/quick-reference.md) | |
 
-Made by a high school CS teacher at SEV American College, Istanbul. Teachers and students are welcome to use, adapt and contribute.
+Plain Java, no libraries, no build tools. Works on any computer with Java 17+, or entirely in the browser with GitHub Codespaces.
 
-**26 exercises** · plain Java (no build tools) · English + Turkish
+---
+
+## How to use this repository
+
+### For each topic, follow the same 4 steps
+
+```
+ 1. LEARN          2. PRACTICE          3. CHECK              4. TEST YOURSELF
+ lessons/      →   exercises/       →   run the tests     →   mcq/ and frq/
+ read + run        fill in the          javac *.java          answer on paper,
+ the examples      // TODO parts        java XxxTest          then open answers
+```
+
+1. **Learn:** read the topic in `lessons/unit-N.md`. Type the examples and run them.
+2. **Practice:** open the matching exercise folder and fill in every `// TODO`.
+3. **Check:** run the tests from inside the exercise folder. Fix your code until every line says `PASS`.
+4. **Test yourself:** at the end of each unit, do the unit's MCQ set and the FRQs listed in the unit checklist.
+
+Use the [study plan](STUDY-PLAN.md) to know what to do each week.
+
+### Getting started (one-time setup)
+
+**Option A – in the browser (nothing to install)**
+
+1. On this page, click the green **Code** button → **Codespaces** → **Create codespace on main**.
+2. A VS Code editor opens in your browser with Java ready.
+3. In the terminal at the bottom, go to an exercise and run the tests:
+
+```bash
+cd exercises/unit-1-using-objects-and-methods/1.02-expressions
+javac *.java
+java TimeCalcTest
+```
+
+**Option B – on your own computer**
+
+1. Install a JDK (version 17 or newer), e.g. from [adoptium.net](https://adoptium.net).
+2. Click **Code → Download ZIP** and unzip it, or `git clone` this repository.
+3. Open a terminal in an exercise folder and run `javac *.java` then `java <ClassName>Test`.
+
+> **Tip:** Work on your own copy. Click **Fork** (top right) to get your own version of this repository where you can save your answers.
+
+### Reading the test output
+
+```
+PASS  hours(3725)
+FAIL  minutes(3725)   expected: 2   got: 0
+PASS  seconds(3725)
+
+1 test(s) failed.
+```
+
+Each `FAIL` line shows the input, what was expected and what your code returned. Trace your code by hand with that input to find the bug.
+
+---
+
+## Course map
 
 ### Unit 1 – Using Objects and Methods
+
+Lesson: [lessons/unit-1.md](lessons/unit-1.md) · MCQ: [mcq/unit-1.md](mcq/unit-1.md)
 
 | Topics | Exercise | Concepts |
 |---|---|---|
@@ -21,6 +86,8 @@ Made by a high school CS teacher at SEV American College, Istanbul. Teachers and
 
 ### Unit 2 – Selection and Iteration
 
+Lesson: [lessons/unit-2.md](lessons/unit-2.md) · MCQ: [mcq/unit-2.md](mcq/unit-2.md)
+
 | Topics | Exercise | Concepts |
 |---|---|---|
 | 2.1–2.4 | [Grades and Leap Years](exercises/unit-2-selection-and-iteration/2.03-if-statements) | boolean expressions, `if`/`else if`/`else`, nested ifs |
@@ -32,6 +99,8 @@ Made by a high school CS teacher at SEV American College, Istanbul. Teachers and
 
 ### Unit 3 – Class Creation
 
+Lesson: [lessons/unit-3.md](lessons/unit-3.md) · MCQ: [mcq/unit-3.md](mcq/unit-3.md)
+
 | Topics | Exercise | Concepts |
 |---|---|---|
 | 3.1–3.5 | [Bank Account](exercises/unit-3-class-creation/3.03-bank-account) | instance variables, constructors, accessors, mutators, encapsulation |
@@ -40,6 +109,8 @@ Made by a high school CS teacher at SEV American College, Istanbul. Teachers and
 | 3.9 | [Point and this](exercises/unit-3-class-creation/3.09-this-keyword) | `this` to refer to instance variables and the current object, passing `this` |
 
 ### Unit 4 – Data Collections
+
+Lesson: [lessons/unit-4.md](lessons/unit-4.md) · MCQ: [mcq/unit-4.md](mcq/unit-4.md)
 
 | Topics | Exercise | Concepts |
 |---|---|---|
@@ -54,31 +125,31 @@ Made by a high school CS teacher at SEV American College, Istanbul. Teachers and
 | 4.16 | [Recursion](exercises/unit-4-data-collections/4.16-recursion) | base case, recursive call, tracing the call stack |
 | 4.17 | [Recursive Binary Search and Merge Sort](exercises/unit-4-data-collections/4.17-recursive-search-sort) | recursive binary search, merge sort, divide and conquer |
 
-## How to use (students) / Nasıl kullanılır
+### Free-response practice
 
-1. Open an exercise folder and read its `README.md`.
-2. Fill in every `// TODO` in the `.java` file.
-3. Run the tests from inside that folder:
+| FRQ type | Practice |
+|---|---|
+| 1 – Methods and Control Structures | [Word Game](frq/1a-word-game), [Shuttle Schedule](frq/1b-shuttle-schedule) |
+| 2 – Class Design | [Gym Pass](frq/2a-gym-pass), [Library Book](frq/2b-library-book) |
+| 3 – Data Analysis with ArrayList | [Playlist](frq/3a-playlist), [Weather Log](frq/3b-weather-log) |
+| 4 – 2D Array | [Seating Chart](frq/4a-seating-chart), [Elevation Map](frq/4b-elevation-map) |
 
-```bash
-javac *.java
-java <ClassName>Test
-```
+---
 
-> 💡 No Java installed? On GitHub, click **Code → Codespaces → Create codespace** to code in the browser.
+## For teachers
 
-## For teachers / Öğretmenler için
+- Every lesson, exercise, MCQ set and FRQ is mapped to course framework topic numbers, so you can assign them week by week alongside AP Classroom.
+- Reference solutions and FRQ scoring guidelines are in [`solutions/`](solutions). If you give students a copy without solutions, delete that folder from your fork.
+- The exercises are self-checking, so students get feedback immediately and you can spend class time on the students who are stuck.
+- Every reference solution is tested automatically on each change (see the **Actions** tab and `run-tests.sh`).
+- The MCQ answers that involve code tracing were verified by running the code.
 
-- Reference solutions are in [`solutions/`](solutions), with the same folder layout. Leave this folder out of the copy you give to students if you prefer.
-- Exercises follow the course framework order, so you can assign them week by week.
-- Every solution is checked automatically on each change (GitHub Actions → `run-tests.sh`).
+## Contributing
 
-## Contributing / Katkıda bulunma
-
-New exercises, Turkish translations, and bug fixes are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+New exercises, MCQs, FRQs and bug reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). Free to use in any classroom.
+[MIT](LICENSE). Free to use, copy and adapt in any classroom.
 
-*AP is a registered trademark of the College Board, which is not affiliated with and does not endorse this project.*
+*AP is a registered trademark of the College Board, which is not affiliated with and does not endorse this project. Always check the official Course and Exam Description and use AP Classroom's official practice materials as well.*
