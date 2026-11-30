@@ -55,6 +55,10 @@ for (int value : arr) {
 
 **Exam traps:** in an enhanced for loop, assigning to the loop variable (`value = 0;`) does **not** change the array. Traversing backward: `for (int i = arr.length - 1; i >= 0; i--)`.
 
+
+
+▶ **Step through:** [why an enhanced for loop can't change an array](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20arr%20%3D%20%7B1%2C%202%2C%203%7D%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20v%20%3A%20arr%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20v%20%3D%20v%20*%2010%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%200%3B%20i%20%3C%20arr.length%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20arr%5Bi%5D%20%3D%20arr%5Bi%5D%20*%2010%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28arr%5B0%5D%20%2B%20%22%20%22%20%2B%20arr%5B1%5D%20%2B%20%22%20%22%20%2B%20arr%5B2%5D%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 **Exercise:** [4.03 Array Basics](../exercises/unit-4-data-collections/4.03-array-basics) covers 4.1–4.4.
 
 ---
@@ -95,6 +99,10 @@ for (int i = 0; i < arr.length / 2; i++) {
     arr[arr.length - 1 - i] = temp;
 }
 ```
+
+
+
+▶ **Step through:** [reversing an array in place](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20arr%20%3D%20%7B1%2C%202%2C%203%2C%204%2C%205%7D%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%200%3B%20i%20%3C%20arr.length%20%2F%202%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20int%20temp%20%3D%20arr%5Bi%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20arr%5Bi%5D%20%3D%20arr%5Barr.length%20-%201%20-%20i%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20arr%5Barr.length%20-%201%20-%20i%5D%20%3D%20temp%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28arr%5B0%5D%20%2B%20%22%20%22%20%2B%20arr%5B4%5D%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 **Exercise:** [4.05 Array Algorithms](../exercises/unit-4-data-collections/4.05-array-algorithms)
 
@@ -198,6 +206,10 @@ while (i < list.size()) {
 
 **Never add or remove inside an enhanced for loop**: it throws `ConcurrentModificationException`.
 
+
+
+▶ **Step through:** [the remove-while-traversing bug, then the backward fix](https://pythontutor.com/visualize.html?via=ai#code=import%20java.util.ArrayList%3B%0A%0Apublic%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20ArrayList%3CInteger%3E%20list%20%3D%20new%20ArrayList%3CInteger%3E%28%29%3B%0A%20%20%20%20%20%20%20%20list.add%284%29%3B%20list.add%286%29%3B%20list.add%286%29%3B%20list.add%283%29%3B%20list.add%288%29%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%200%3B%20i%20%3C%20list.size%28%29%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20%28list.get%28i%29%20%25%202%20%3D%3D%200%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20list.remove%28i%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28list%29%3B%0A%0A%20%20%20%20%20%20%20%20ArrayList%3CInteger%3E%20list2%20%3D%20new%20ArrayList%3CInteger%3E%28%29%3B%0A%20%20%20%20%20%20%20%20list2.add%284%29%3B%20list2.add%286%29%3B%20list2.add%286%29%3B%20list2.add%283%29%3B%20list2.add%288%29%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%20list2.size%28%29%20-%201%3B%20i%20%3E%3D%200%3B%20i--%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20%28list2.get%28i%29%20%25%202%20%3D%3D%200%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20list2.remove%28i%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28list2%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 **Exercise:** [4.08 Score Stats with ArrayList](../exercises/unit-4-data-collections/4.08-arraylist-basics) covers 4.7–4.9.
 
 ---
@@ -267,6 +279,10 @@ for (int[] row : g) {
 }
 ```
 
+
+
+▶ **Step through:** [row-major and column-major traversal](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%5B%5D%20g%20%3D%20%7B%7B1%2C%202%2C%203%7D%2C%20%7B4%2C%205%2C%206%7D%7D%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20r%20%3D%200%3B%20r%20%3C%20g.length%3B%20r%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20%28int%20c%20%3D%200%3B%20c%20%3C%20g%5B0%5D.length%3B%20c%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20System.out.print%28g%5Br%5D%5Bc%5D%20%2B%20%22%20%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28%29%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20c%20%3D%200%3B%20c%20%3C%20g%5B0%5D.length%3B%20c%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20%28int%20r%20%3D%200%3B%20r%20%3C%20g.length%3B%20r%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20System.out.print%28g%5Br%5D%5Bc%5D%20%2B%20%22%20%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 ---
 
 ## 4.13 Implementing 2D Array Algorithms
@@ -311,6 +327,10 @@ return -1;
 
 **Exam traps:** be able to list which elements binary search looks at (`mid` values) for a given target.
 
+
+
+▶ **Step through:** [binary search](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20int%20binarySearch%28int%5B%5D%20arr%2C%20int%20target%29%20%7B%0A%20%20%20%20%20%20%20%20int%20low%20%3D%200%3B%0A%20%20%20%20%20%20%20%20int%20high%20%3D%20arr.length%20-%201%3B%0A%20%20%20%20%20%20%20%20while%20%28low%20%3C%3D%20high%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20int%20mid%20%3D%20%28low%20%2B%20high%29%20%2F%202%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20%28arr%5Bmid%5D%20%3D%3D%20target%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20mid%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20if%20%28arr%5Bmid%5D%20%3C%20target%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20low%20%3D%20mid%20%2B%201%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20high%20%3D%20mid%20-%201%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20return%20-1%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20arr%20%3D%20%7B3%2C%208%2C%2012%2C%2017%2C%2021%2C%2025%2C%2030%2C%2041%7D%3B%0A%20%20%20%20%20%20%20%20System.out.println%28binarySearch%28arr%2C%2030%29%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28binarySearch%28arr%2C%205%29%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 **Exercise:** [4.14 Linear and Binary Search](../exercises/unit-4-data-collections/4.14-searching)
 
 ---
@@ -343,6 +363,10 @@ Trace example: `{5, 2, 4, 1}`
 | 3 | `{1, 2, 4, 5}` | `{1, 2, 4, 5}` |
 
 Insertion sort is fast on data that is already almost sorted.
+
+
+
+▶ **Step through:** [selection sort and insertion sort](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20selectionSort%28int%5B%5D%20arr%29%20%7B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%200%3B%20i%20%3C%20arr.length%20-%201%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20int%20minIndex%20%3D%20i%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20%28int%20j%20%3D%20i%20%2B%201%3B%20j%20%3C%20arr.length%3B%20j%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28arr%5Bj%5D%20%3C%20arr%5BminIndex%5D%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20minIndex%20%3D%20j%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20int%20temp%20%3D%20arr%5Bi%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20arr%5Bi%5D%20%3D%20arr%5BminIndex%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20arr%5BminIndex%5D%20%3D%20temp%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20insertionSort%28int%5B%5D%20arr%29%20%7B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%201%3B%20i%20%3C%20arr.length%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20int%20key%20%3D%20arr%5Bi%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20int%20j%20%3D%20i%20-%201%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20while%20%28j%20%3E%3D%200%20%26%26%20arr%5Bj%5D%20%3E%20key%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20arr%5Bj%20%2B%201%5D%20%3D%20arr%5Bj%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20j--%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20arr%5Bj%20%2B%201%5D%20%3D%20key%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20a%20%3D%20%7B5%2C%202%2C%204%2C%201%7D%3B%0A%20%20%20%20%20%20%20%20selectionSort%28a%29%3B%0A%20%20%20%20%20%20%20%20int%5B%5D%20b%20%3D%20%7B5%2C%202%2C%204%2C%201%7D%3B%0A%20%20%20%20%20%20%20%20insertionSort%28b%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28a%5B0%5D%20%2B%20%22%20%22%20%2B%20a%5B3%5D%20%2B%20%22%20%22%20%2B%20b%5B0%5D%20%2B%20%22%20%22%20%2B%20b%5B3%5D%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 **Exercise:** [4.15 Selection and Insertion Sort](../exercises/unit-4-data-collections/4.15-sorting)
 
@@ -377,6 +401,10 @@ Without a base case (or if the call doesn't get closer to it), you get infinite 
 
 On the exam you mainly **trace** recursive code; writing recursion is less common.
 
+
+
+▶ **Step through:** [a recursive factorial call stack](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20int%20factorial%28int%20n%29%20%7B%0A%20%20%20%20%20%20%20%20if%20%28n%20%3C%3D%201%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20return%201%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20return%20n%20*%20factorial%28n%20-%201%29%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20System.out.println%28factorial%284%29%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 **Exercise:** [4.16 Recursion](../exercises/unit-4-data-collections/4.16-recursion)
 
 ---
@@ -401,6 +429,10 @@ split:  {38} {27} {43} {3}
 merge:  {27, 38} {3, 43}
 merge:  {3, 27, 38, 43}
 ```
+
+
+
+▶ **Step through:** [merge sort](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20mergeSort%28int%5B%5D%20arr%2C%20int%20low%2C%20int%20high%29%20%7B%0A%20%20%20%20%20%20%20%20if%20%28low%20%3E%3D%20high%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20return%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20int%20mid%20%3D%20%28low%20%2B%20high%29%20%2F%202%3B%0A%20%20%20%20%20%20%20%20mergeSort%28arr%2C%20low%2C%20mid%29%3B%0A%20%20%20%20%20%20%20%20mergeSort%28arr%2C%20mid%20%2B%201%2C%20high%29%3B%0A%20%20%20%20%20%20%20%20merge%28arr%2C%20low%2C%20mid%2C%20high%29%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20merge%28int%5B%5D%20arr%2C%20int%20low%2C%20int%20mid%2C%20int%20high%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20temp%20%3D%20new%20int%5Bhigh%20-%20low%20%2B%201%5D%3B%0A%20%20%20%20%20%20%20%20int%20i%20%3D%20low%2C%20j%20%3D%20mid%20%2B%201%2C%20k%20%3D%200%3B%0A%20%20%20%20%20%20%20%20while%20%28i%20%3C%3D%20mid%20%26%26%20j%20%3C%3D%20high%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20%28arr%5Bi%5D%20%3C%3D%20arr%5Bj%5D%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20temp%5Bk%2B%2B%5D%20%3D%20arr%5Bi%2B%2B%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20temp%5Bk%2B%2B%5D%20%3D%20arr%5Bj%2B%2B%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20while%20%28i%20%3C%3D%20mid%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20temp%5Bk%2B%2B%5D%20%3D%20arr%5Bi%2B%2B%5D%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20while%20%28j%20%3C%3D%20high%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20temp%5Bk%2B%2B%5D%20%3D%20arr%5Bj%2B%2B%5D%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20for%20%28k%20%3D%200%3B%20k%20%3C%20temp.length%3B%20k%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20arr%5Blow%20%2B%20k%5D%20%3D%20temp%5Bk%5D%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20arr%20%3D%20%7B38%2C%2027%2C%2043%2C%203%7D%3B%0A%20%20%20%20%20%20%20%20mergeSort%28arr%2C%200%2C%20arr.length%20-%201%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28arr%5B0%5D%20%2B%20%22%20%22%20%2B%20arr%5B1%5D%20%2B%20%22%20%22%20%2B%20arr%5B2%5D%20%2B%20%22%20%22%20%2B%20arr%5B3%5D%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 **Exercise:** [4.17 Recursive Binary Search and Merge Sort](../exercises/unit-4-data-collections/4.17-recursive-search-sort)
 

@@ -85,6 +85,10 @@ System.out.println("1" + (2 + 3)); // "15"
 
 **Exam traps:** `5 / 2 * 2.0` is `4.0`, not `5.0` (5/2 happens first and gives 2). `"" + 1 + 2` is `"12"`.
 
+
+
+▶ **Step through:** [integer division, `%` and String concatenation](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%20a%20%3D%207%20%2F%202%3B%0A%20%20%20%20%20%20%20%20double%20b%20%3D%207%20%2F%202.0%3B%0A%20%20%20%20%20%20%20%20int%20c%20%3D%207%20%25%202%3B%0A%20%20%20%20%20%20%20%20String%20s1%20%3D%201%20%2B%202%20%2B%20%223%22%3B%0A%20%20%20%20%20%20%20%20String%20s2%20%3D%20%221%22%20%2B%202%20%2B%203%3B%0A%20%20%20%20%20%20%20%20System.out.println%28a%20%2B%20%22%20%22%20%2B%20b%20%2B%20%22%20%22%20%2B%20c%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28s1%20%2B%20%22%20%22%20%2B%20s2%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 ---
 
 ## 1.4 Assignment Statements and Input
@@ -132,6 +136,10 @@ An `int` has a limited range: `Integer.MIN_VALUE` (−2,147,483,648) to `Integer
 `double` values are approximations: `0.1 + 0.2` is not exactly `0.3`. Avoid `==` with doubles.
 
 **Exam traps:** `(int) 3.99` is `3`. `(double) (a / b)` with ints still does integer division.
+
+
+
+▶ **Step through:** [casting and rounding](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20double%20d%20%3D%207.9%3B%0A%20%20%20%20%20%20%20%20int%20truncated%20%3D%20%28int%29%20d%3B%0A%20%20%20%20%20%20%20%20int%20rounded%20%3D%20%28int%29%20%28d%20%2B%200.5%29%3B%0A%20%20%20%20%20%20%20%20double%20good%20%3D%20%28double%29%207%20%2F%202%3B%0A%20%20%20%20%20%20%20%20double%20bad%20%3D%20%28double%29%20%287%20%2F%202%29%3B%0A%20%20%20%20%20%20%20%20int%20big%20%3D%20Integer.MAX_VALUE%3B%0A%20%20%20%20%20%20%20%20big%2B%2B%3B%0A%20%20%20%20%20%20%20%20System.out.println%28truncated%20%2B%20%22%20%22%20%2B%20rounded%20%2B%20%22%20%22%20%2B%20good%20%2B%20%22%20%22%20%2B%20bad%20%2B%20%22%20%22%20%2B%20big%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 ---
 
@@ -278,6 +286,10 @@ Rectangle t = null;                   // t refers to no object
 
 **Exam traps:** after `s = r`, changing the object through `s` is visible through `r` (they are **aliases**).
 
+
+
+▶ **Step through:** [two variables referring to the same object (aliasing)](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Rectangle%20r%20%3D%20new%20Rectangle%283%2C%204%29%3B%0A%20%20%20%20%20%20%20%20Rectangle%20s%20%3D%20r%3B%0A%20%20%20%20%20%20%20%20s.setWidth%2810%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28r.getArea%28%29%29%3B%0A%20%20%20%20%20%20%20%20r%20%3D%20new%20Rectangle%281%2C%201%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28s.getArea%28%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Rectangle%20%7B%0A%20%20%20%20private%20int%20width%3B%0A%20%20%20%20private%20int%20height%3B%0A%0A%20%20%20%20public%20Rectangle%28int%20w%2C%20int%20h%29%20%7B%0A%20%20%20%20%20%20%20%20width%20%3D%20w%3B%0A%20%20%20%20%20%20%20%20height%20%3D%20h%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20void%20setWidth%28int%20w%29%20%7B%0A%20%20%20%20%20%20%20%20width%20%3D%20w%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20int%20getArea%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20width%20*%20height%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 ---
 
 ## 1.14 Calling Instance Methods
@@ -320,6 +332,10 @@ System.out.println(a.equals(b));  // true
 Getting one character as a String: `s.substring(i, i + 1)`.
 
 **Exam traps:** `s.substring(s.length())` is `""` (legal); `s.substring(s.length() + 1)` throws `StringIndexOutOfBoundsException`. Calling `s.toUpperCase()` without storing the result does nothing.
+
+
+
+▶ **Step through:** [String methods](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20String%20s%20%3D%20%22computer%22%3B%0A%20%20%20%20%20%20%20%20int%20len%20%3D%20s.length%28%29%3B%0A%20%20%20%20%20%20%20%20String%20part%20%3D%20s.substring%280%2C%203%29%3B%0A%20%20%20%20%20%20%20%20String%20end%20%3D%20s.substring%285%29%3B%0A%20%20%20%20%20%20%20%20int%20pos%20%3D%20s.indexOf%28%22put%22%29%3B%0A%20%20%20%20%20%20%20%20String%20upper%20%3D%20s.toUpperCase%28%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28len%20%2B%20%22%20%22%20%2B%20part%20%2B%20%22%20%22%20%2B%20end%20%2B%20%22%20%22%20%2B%20pos%20%2B%20%22%20%22%20%2B%20upper%20%2B%20%22%20%22%20%2B%20s%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 **Exercise:** [1.15 String Methods](../exercises/unit-1-using-objects-and-methods/1.15-strings)
 

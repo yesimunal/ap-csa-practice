@@ -76,6 +76,10 @@ if (score >= 80) { grade = "B"; }   // score 95 ends up "B"!
 
 **Exam traps:** an `else` belongs to the nearest unmatched `if` (the "dangling else").
 
+
+
+▶ **Step through:** [`else if` versus separate `if` statements](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%20score%20%3D%2095%3B%0A%20%20%20%20%20%20%20%20String%20a%20%3D%20%22%22%3B%0A%20%20%20%20%20%20%20%20if%20%28score%20%3E%3D%2090%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20a%20%3D%20%22A%22%3B%0A%20%20%20%20%20%20%20%20%7D%20else%20if%20%28score%20%3E%3D%2080%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20a%20%3D%20%22B%22%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20String%20b%20%3D%20%22%22%3B%0A%20%20%20%20%20%20%20%20if%20%28score%20%3E%3D%2090%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20b%20%3D%20%22A%22%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20if%20%28score%20%3E%3D%2080%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20b%20%3D%20%22B%22%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28a%20%2B%20%22%20%22%20%2B%20b%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 **Exercise:** [2.03 Grades and Leap Years](../exercises/unit-2-selection-and-iteration/2.03-if-statements) covers 2.1–2.4.
 
 ---
@@ -140,6 +144,10 @@ while (n > 0) {
 - An **off-by-one error** happens when a loop runs one time too many or too few.
 
 **Digit pattern (memorize):** `n % 10` gets the last digit, `n / 10` removes it.
+
+
+
+▶ **Step through:** [the digit-sum `while` loop](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%20n%20%3D%20472%3B%0A%20%20%20%20%20%20%20%20int%20sum%20%3D%200%3B%0A%20%20%20%20%20%20%20%20while%20%28n%20%3E%200%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20sum%20%2B%3D%20n%20%25%2010%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20n%20%2F%3D%2010%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28sum%29%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 **Exercise:** [2.07 Digit Sum](../exercises/unit-2-selection-and-iteration/2.07-while-loops)
 
@@ -260,6 +268,10 @@ for (int row = 1; row <= 3; row++) {
 // **
 // ***
 ```
+
+
+
+▶ **Step through:** [a nested loop that prints a triangle](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20for%20%28int%20row%20%3D%201%3B%20row%20%3C%3D%203%3B%20row%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20%28int%20col%20%3D%201%3B%20col%20%3C%3D%20row%3B%20col%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20System.out.print%28%22*%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20System.out.println%28%29%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 ---
 

@@ -144,6 +144,10 @@ Inside a class, a method may access the private variables of **another object of
 
 **Exam traps:** returning a reference to a private mutable object (like an `ArrayList` instance variable) lets callers change it. Know the difference between modifying an object and reassigning a variable.
 
+
+
+▶ **Step through:** [passing an object and a primitive to a method](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20change%28Counter%20c%2C%20int%20n%29%20%7B%0A%20%20%20%20%20%20%20%20c.add%285%29%3B%0A%20%20%20%20%20%20%20%20n%20%3D%20n%20%2B%205%3B%0A%20%20%20%20%20%20%20%20c%20%3D%20new%20Counter%28%29%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Counter%20k%20%3D%20new%20Counter%28%29%3B%0A%20%20%20%20%20%20%20%20int%20x%20%3D%200%3B%0A%20%20%20%20%20%20%20%20change%28k%2C%20x%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28k.getValue%28%29%20%2B%20%22%20%22%20%2B%20x%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Counter%20%7B%0A%20%20%20%20private%20int%20value%3B%0A%0A%20%20%20%20public%20void%20add%28int%20n%29%20%7B%0A%20%20%20%20%20%20%20%20value%20%2B%3D%20n%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20int%20getValue%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20value%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
+
 **Exercise:** [3.06 Fraction](../exercises/unit-3-class-creation/3.06-fraction)
 
 ---
@@ -171,6 +175,10 @@ public class Student {
 A **static method** is called with the class name (`Student.getCount()`) and **cannot use instance variables or `this`**, because it doesn't belong to any one object.
 
 **Exam traps:** a static method accessing an instance variable is a compile error.
+
+
+
+▶ **Step through:** [a `static` counter shared by all objects](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Student%20a%20%3D%20new%20Student%28%29%3B%0A%20%20%20%20%20%20%20%20Student%20b%20%3D%20new%20Student%28%29%3B%0A%20%20%20%20%20%20%20%20Student%20c%20%3D%20new%20Student%28%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28a.getId%28%29%20%2B%20%22%20%22%20%2B%20c.getId%28%29%20%2B%20%22%20%22%20%2B%20Student.getCount%28%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Student%20%7B%0A%20%20%20%20private%20static%20int%20count%20%3D%200%3B%0A%20%20%20%20private%20int%20id%3B%0A%0A%20%20%20%20public%20Student%28%29%20%7B%0A%20%20%20%20%20%20%20%20count%2B%2B%3B%0A%20%20%20%20%20%20%20%20id%20%3D%201000%20%2B%20count%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20int%20getId%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20id%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20int%20getCount%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20count%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 ---
 
@@ -203,6 +211,10 @@ Uses:
 3. Call another method of the same object: `this.distanceTo(p)` (the `this.` is optional here).
 
 `this` cannot be used inside a `static` method.
+
+
+
+▶ **Step through:** [the `size = size;` bug and the `this.size = size;` fix](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Box%20broken%20%3D%20new%20Box%285%29%3B%0A%20%20%20%20%20%20%20%20FixedBox%20fixed%20%3D%20new%20FixedBox%285%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28broken.getSize%28%29%20%2B%20%22%20%22%20%2B%20fixed.getSize%28%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Box%20%7B%0A%20%20%20%20private%20int%20size%3B%0A%0A%20%20%20%20public%20Box%28int%20size%29%20%7B%0A%20%20%20%20%20%20%20%20size%20%3D%20size%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20int%20getSize%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20size%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20FixedBox%20%7B%0A%20%20%20%20private%20int%20size%3B%0A%0A%20%20%20%20public%20FixedBox%28int%20size%29%20%7B%0A%20%20%20%20%20%20%20%20this.size%20%3D%20size%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20int%20getSize%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20size%3B%0A%20%20%20%20%7D%0A%7D&mode=display&py=java) — watch every variable change, one line at a time.
 
 **Exercise:** [3.09 Point and this](../exercises/unit-3-class-creation/3.09-this-keyword)
 

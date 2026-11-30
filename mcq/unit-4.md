@@ -28,6 +28,8 @@ for (int i = 1; i < a.length; i++) {
 
 **Answer: (A)**. Each element becomes itself plus the **already updated** previous element: 4+2=6, 6+6=12, 8+12=20.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20a%20%3D%20%7B2%2C%204%2C%206%2C%208%7D%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%201%3B%20i%20%3C%20a.length%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20a%5Bi%5D%20%3D%20a%5Bi%5D%20%2B%20a%5Bi%20-%201%5D%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28java.util.Arrays.toString%28a%29.replace%28%22%5B%22%2C%20%22%7B%22%29.replace%28%22%5D%22%2C%20%22%7D%22%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [4.5](../lessons/unit-4.md#45-implementing-array-algorithms)
 
 </details>
@@ -53,6 +55,8 @@ for (int v : a) {
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. In an enhanced for loop, `v` is a copy of each element. Changing `v` does not change the array.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20a%20%3D%20%7B1%2C%202%2C%203%7D%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20v%20%3A%20a%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20v%20%3D%20v%20*%2010%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28java.util.Arrays.toString%28a%29.replace%28%22%5B%22%2C%20%22%7B%22%29.replace%28%22%5D%22%2C%20%22%7D%22%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [4.4](../lessons/unit-4.md#44-array-traversals)
 
@@ -84,6 +88,8 @@ System.out.println(list);
 
 **Answer: (A)**. [5] → [5, 7] → add(0, 3): [3, 5, 7] → set(2, 9): [3, 5, 9] → remove(1): [3, 9] → [3, 9, 4].
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=import%20java.util.ArrayList%3B%0A%0Apublic%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20ArrayList%3CInteger%3E%20list%20%3D%20new%20ArrayList%3CInteger%3E%28%29%3B%0A%20%20%20%20%20%20%20%20list.add%285%29%3B%0A%20%20%20%20%20%20%20%20list.add%287%29%3B%0A%20%20%20%20%20%20%20%20list.add%280%2C%203%29%3B%0A%20%20%20%20%20%20%20%20list.set%282%2C%209%29%3B%0A%20%20%20%20%20%20%20%20list.remove%281%29%3B%0A%20%20%20%20%20%20%20%20list.add%284%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28list%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [4.8](../lessons/unit-4.md#48-arraylist-methods)
 
 </details>
@@ -110,6 +116,8 @@ for (int i = 0; i < list.size(); i++) {
 <details><summary>Show answer</summary>
 
 **Answer: (B)**. After removing index 0, the first 6 slides into index 0 and `i++` skips it. Then index 1 (the second 6) is removed, then index 2 (8). The first 6 is never checked. Traverse backward to fix this.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=import%20java.util.ArrayList%3B%0A%0Apublic%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20ArrayList%3CInteger%3E%20list%20%3D%20new%20ArrayList%3CInteger%3E%28java.util.Arrays.asList%284%2C%206%2C%206%2C%203%2C%208%29%29%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%200%3B%20i%20%3C%20list.size%28%29%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20%28list.get%28i%29%20%25%202%20%3D%3D%200%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20list.remove%28i%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28list%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [4.9](../lessons/unit-4.md#49-arraylist-traversals)
 
@@ -139,6 +147,8 @@ System.out.println(sum);
 
 **Answer: (A)**. `g[g.length - 1]` is the last row {4, 5, 6}. Sum = 4·0 + 5·1 + 6·2 = 17.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%5B%5D%20g%20%3D%20%7B%7B1%2C%202%2C%203%7D%2C%20%7B4%2C%205%2C%206%7D%7D%3B%0A%20%20%20%20%20%20%20%20int%20sum%20%3D%200%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20c%20%3D%200%3B%20c%20%3C%20g%5B0%5D.length%3B%20c%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20sum%20%2B%3D%20g%5Bg.length%20-%201%5D%5Bc%5D%20*%20c%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28sum%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [4.12](../lessons/unit-4.md#412-2d-array-traversals)
 
 </details>
@@ -167,6 +177,8 @@ for (int c = 0; c < g[0].length; c++) {
 
 **Answer: (A)**. The outer loop is over columns, so this is column-major order: column 0 (1, 4), column 1 (2, 5), column 2 (3, 6).
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%5B%5D%20g%20%3D%20%7B%7B1%2C%202%2C%203%7D%2C%20%7B4%2C%205%2C%206%7D%7D%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20c%20%3D%200%3B%20c%20%3C%20g%5B0%5D.length%3B%20c%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20%28int%20r%20%3D%200%3B%20r%20%3C%20g.length%3B%20r%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20System.out.print%28g%5Br%5D%5Bc%5D%20%2B%20%22%20%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [4.12](../lessons/unit-4.md#412-2d-array-traversals)
 
 </details>
@@ -186,6 +198,8 @@ Binary search (the version in Topic 4.14) is used to find 30 in the sorted array
 
 **Answer: (A)**. low 0, high 7 → mid 3 (17), go right. low 4, high 7 → mid 5 (25), go right. low 6, high 7 → mid 6 (30), found.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20arr%20%3D%20%7B3%2C%208%2C%2012%2C%2017%2C%2021%2C%2025%2C%2030%2C%2041%7D%3B%0A%20%20%20%20%20%20%20%20int%20low%20%3D%200%2C%20high%20%3D%20arr.length%20-%201%3B%20String%20seen%20%3D%20%22%22%3B%0A%20%20%20%20%20%20%20%20while%20%28low%20%3C%3D%20high%29%20%7B%20int%20mid%20%3D%20%28low%20%2B%20high%29%20%2F%202%3B%20seen%20%2B%3D%20%28seen.isEmpty%28%29%20%3F%20%22%22%20%3A%20%22%2C%20%22%29%20%2B%20arr%5Bmid%5D%3B%20if%20%28arr%5Bmid%5D%20%3D%3D%2030%29%20break%3B%20else%20if%20%28arr%5Bmid%5D%20%3C%2030%29%20low%20%3D%20mid%20%2B%201%3B%20else%20high%20%3D%20mid%20-%201%3B%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28seen%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [4.14](../lessons/unit-4.md#414-searching-algorithms)
 
 </details>
@@ -204,6 +218,8 @@ The array `{6, 3, 8, 1, 5}` is being sorted with **selection sort** into ascendi
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. Pass 1 swaps the minimum (1) into index 0: {1, 3, 8, 6, 5}. Pass 2: 3 is already the minimum of the rest, so nothing moves. Option B is insertion sort after two passes.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%20a%20%3D%20%7B6%2C%203%2C%208%2C%201%2C%205%7D%3B%0A%20%20%20%20%20%20%20%20for%20%28int%20i%20%3D%200%3B%20i%20%3C%202%3B%20i%2B%2B%29%20%7B%20int%20m%20%3D%20i%3B%20for%20%28int%20j%20%3D%20i%20%2B%201%3B%20j%20%3C%20a.length%3B%20j%2B%2B%29%20if%20%28a%5Bj%5D%20%3C%20a%5Bm%5D%29%20m%20%3D%20j%3B%20int%20t%20%3D%20a%5Bi%5D%3B%20a%5Bi%5D%20%3D%20a%5Bm%5D%3B%20a%5Bm%5D%20%3D%20t%3B%20%7D%0A%20%20%20%20%20%20%20%20System.out.println%28java.util.Arrays.toString%28a%29.replace%28%22%5B%22%2C%20%22%7B%22%29.replace%28%22%5D%22%2C%20%22%7D%22%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [4.15](../lessons/unit-4.md#415-sorting-algorithms)
 
@@ -233,6 +249,8 @@ public static int mystery(int n) {
 
 **Answer: (A)**. `mystery` adds the digits: mystery(4052) = mystery(405) + 2 = mystery(40) + 5 + 2 = mystery(4) + 0 + 5 + 2 = 4 + 0 + 5 + 2 = 11.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20static%20int%20mystery%28int%20n%29%20%7B%0A%20%20%20%20%20%20%20%20if%20%28n%20%3C%2010%29%20return%20n%3B%0A%20%20%20%20%20%20%20%20return%20mystery%28n%20%2F%2010%29%20%2B%20n%20%25%2010%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20System.out.println%28mystery%284052%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [4.16](../lessons/unit-4.md#416-recursion)
 
 </details>
@@ -261,6 +279,8 @@ public static String go(String s) {
 
 **Answer: (A)**. go("ab") = "a" + go("b") + "a"; go("b") = "b" + go("") + "b" = "bb". So the result is "abba".
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20static%20String%20go%28String%20s%29%20%7B%0A%20%20%20%20%20%20%20%20if%20%28s.length%28%29%20%3D%3D%200%29%20return%20%22%22%3B%0A%20%20%20%20%20%20%20%20return%20s.substring%280%2C%201%29%20%2B%20go%28s.substring%281%29%29%20%2B%20s.substring%280%2C%201%29%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20System.out.println%28go%28%22ab%22%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [4.16](../lessons/unit-4.md#416-recursion)
 
 </details>
@@ -284,6 +304,8 @@ System.out.println(m.length + m[0].length);
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. `m.length` is the number of rows (3); `m[0].length` is the number of columns (5).
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%5B%5D%5B%5D%20m%20%3D%20new%20int%5B3%5D%5B5%5D%3B%0A%20%20%20%20%20%20%20%20System.out.println%28m.length%20%2B%20m%5B0%5D.length%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [4.11](../lessons/unit-4.md#411-2d-array-creation-and-access)
 

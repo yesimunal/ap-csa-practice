@@ -67,6 +67,29 @@ PASS  seconds(3725)
 
 Each `FAIL` line shows the input, what was expected and what your code returned. Trace your code by hand with that input to find the bug.
 
+### Step through your code
+
+Seeing code run one line at a time is the fastest way to understand it, and it's exactly the skill the multiple-choice section tests (tracing). There are two ways:
+
+**1. Java visualizer (no setup, best for short examples)**
+Lessons and MCQ answers have **▶ Step through** links. Click one and the code opens in the [Java visualizer](https://pythontutor.com/java.html). Press **Next** to run one line at a time and watch the variables, objects, arrays and method calls appear as boxes and arrows. You can also paste any of your own code there.
+
+**2. Debugger in Codespaces (for your exercise code)**
+The repository is set up so a Codespace opens with Java and the debugger ready.
+
+1. Open the exercise's test file, e.g. `TimeCalcTest.java`.
+2. Click just left of a line number in **your** method to set a **breakpoint** (a red dot appears).
+3. Click **Debug** above the line `public static void main`.
+4. The program stops at your breakpoint. Use the toolbar at the top:
+   - **Step Over** (F10): run this line, go to the next one
+   - **Step Into** (F11): go inside the method being called
+   - **Continue** (F5): run to the next breakpoint
+5. The **Variables** panel on the left shows the current value of every variable.
+
+If the editor shows "duplicate class" errors (the same class name exists in `exercises/` and `solutions/`), open just the exercise folder: **File → Open Folder…**, choose the exercise folder, and try again.
+
+Tip: before stepping, predict what each variable will be. Then check. That's how you practice for the exam.
+
 ---
 
 ## Course map

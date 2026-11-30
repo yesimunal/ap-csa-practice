@@ -57,6 +57,8 @@ System.out.println(new Box(5).getSize());
 
 **Answer: (B)**. Inside the constructor, `size = size;` assigns the parameter to itself. The instance variable keeps its default value 0. The fix is `this.size = size;`.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20System.out.println%28new%20Box%285%29.getSize%28%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Box%20%7B%0A%20%20%20%20private%20int%20size%3B%0A%0A%20%20%20%20public%20Box%28int%20size%29%20%7B%0A%20%20%20%20%20%20%20%20size%20%3D%20size%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20int%20getSize%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20size%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [3.9](../lessons/unit-3.md#39-this-keyword)
 
 </details>
@@ -96,6 +98,8 @@ System.out.println(a.getNumber() + " " + Ticket.getSold());
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. `sold` is static, shared by all tickets. Ticket `a` was the first, so its number is 1. After three tickets, `sold` is 3.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Ticket%20a%20%3D%20new%20Ticket%28%29%3B%0A%20%20%20%20%20%20%20%20Ticket%20b%20%3D%20new%20Ticket%28%29%3B%0A%20%20%20%20%20%20%20%20Ticket%20c%20%3D%20new%20Ticket%28%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28a.getNumber%28%29%20%2B%20%22%20%22%20%2B%20Ticket.getSold%28%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Ticket%20%7B%0A%20%20%20%20private%20static%20int%20sold%20%3D%200%3B%0A%20%20%20%20private%20int%20number%3B%0A%0A%20%20%20%20public%20Ticket%28%29%20%7B%0A%20%20%20%20%20%20%20%20sold%2B%2B%3B%0A%20%20%20%20%20%20%20%20number%20%3D%20sold%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20int%20getNumber%28%29%20%7B%20return%20number%3B%20%7D%0A%20%20%20%20public%20static%20int%20getSold%28%29%20%7B%20return%20sold%3B%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [3.7](../lessons/unit-3.md#37-class-variables-and-methods)
 
@@ -147,6 +151,8 @@ System.out.println(k.getValue() + " " + x);
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. The method gets a copy of the reference, so `c.add(5)` changes the same Counter object. `n` is a copy of the int, so changing it does not affect `x`.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20change%28Counter%20c%2C%20int%20n%29%20%7B%0A%20%20%20%20%20%20%20%20c.add%285%29%3B%0A%20%20%20%20%20%20%20%20n%20%3D%20n%20%2B%205%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Counter%20k%20%3D%20new%20Counter%28%29%3B%0A%20%20%20%20%20%20%20%20int%20x%20%3D%200%3B%0A%20%20%20%20%20%20%20%20change%28k%2C%20x%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28k.getValue%28%29%20%2B%20%22%20%22%20%2B%20x%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Counter%20%7B%0A%20%20%20%20private%20int%20v%3B%0A%20%20%20%20public%20void%20add%28int%20n%29%20%7B%0A%20%20%20%20%20%20%20%20v%20%2B%3D%20n%3B%0A%20%20%20%20%7D%0A%20%20%20%20public%20int%20getValue%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20v%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [3.6](../lessons/unit-3.md#36-methods-passing-and-returning-references-of-an-object)
 
@@ -239,6 +245,8 @@ System.out.println("Pet: " + p);
 
 **Answer: (A)**. String concatenation with an object calls its `toString()` method automatically.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Pet%20p%20%3D%20new%20Pet%28%22Tom%22%2C%203%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28%22Pet%3A%20%22%20%2B%20p%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Pet%20%7B%0A%20%20%20%20private%20String%20name%3B%0A%20%20%20%20private%20int%20age%3B%0A%0A%20%20%20%20public%20Pet%28String%20name%2C%20int%20age%29%20%7B%0A%20%20%20%20%20%20%20%20this.name%20%3D%20name%3B%0A%20%20%20%20%20%20%20%20this.age%20%3D%20age%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20public%20String%20toString%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20name%20%2B%20%22%28%22%20%2B%20age%20%2B%20%22%29%22%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [3.5](../lessons/unit-3.md#35-methods-how-to-write-them)
 
 </details>
@@ -287,6 +295,8 @@ System.out.println(p.getX() + " " + q.getX());
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. `moved` returns a new Point; `p` is not changed.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Point%20p%20%3D%20new%20Point%281%2C%202%29%3B%0A%20%20%20%20%20%20%20%20Point%20q%20%3D%20p.moved%283%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28p.getX%28%29%20%2B%20%22%20%22%20%2B%20q.getX%28%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Point%20%7B%0A%20%20%20%20private%20int%20x%2C%20y%3B%0A%20%20%20%20Point%28int%20x%2C%20int%20y%29%20%7B%0A%20%20%20%20%20%20%20%20this.x%20%3D%20x%3B%0A%20%20%20%20%20%20%20%20this.y%20%3D%20y%3B%0A%20%20%20%20%7D%0A%20%20%20%20int%20getX%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20x%3B%0A%20%20%20%20%7D%0A%20%20%20%20Point%20moved%28int%20dx%29%20%7B%0A%20%20%20%20%20%20%20%20return%20new%20Point%28x%20%2B%20dx%2C%20y%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [3.6](../lessons/unit-3.md#36-methods-passing-and-returning-references-of-an-object)
 

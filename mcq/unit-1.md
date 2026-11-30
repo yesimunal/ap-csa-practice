@@ -25,6 +25,8 @@ System.out.println(17 / 5 * 2.0 + 17 % 5);
 
 **Answer: (A)**. `17 / 5` is integer division = 3. `3 * 2.0` = 6.0. `17 % 5` = 2. 6.0 + 2 = 8.0.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20System.out.println%2817%20%2F%205%20*%202.0%20%2B%2017%20%25%205%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [1.3](../lessons/unit-1.md#13-expressions-and-output)
 
 </details>
@@ -47,6 +49,8 @@ System.out.println(1 + 2 + "3" + 4 + 5);
 <details><summary>Show answer</summary>
 
 **Answer: (B)**. Left to right: 1 + 2 = 3 (numbers), then `3 + "3"` = "33", then "334", then "3345".
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20System.out.println%281%20%2B%202%20%2B%20%223%22%20%2B%204%20%2B%205%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [1.3](../lessons/unit-1.md#13-expressions-and-output)
 
@@ -73,6 +77,8 @@ System.out.println(a + " " + b);
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. Casting to `int` truncates: `(int) 9.7` is 9. Adding 0.5 first rounds: `(int) 10.2` is 10.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20double%20d%20%3D%209.7%3B%0A%20%20%20%20%20%20%20%20int%20a%20%3D%20%28int%29%20d%3B%0A%20%20%20%20%20%20%20%20int%20b%20%3D%20%28int%29%20%28d%20%2B%200.5%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28a%20%2B%20%22%20%22%20%2B%20b%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [1.5](../lessons/unit-1.md#15-casting-and-range-of-variables)
 
@@ -117,6 +123,8 @@ System.out.println(s.substring(3, 7));
 
 **Answer: (A)**. `substring(3, 7)` returns indexes 3, 4, 5, 6: g, r, a, m.
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20String%20s%20%3D%20%22programming%22%3B%0A%20%20%20%20%20%20%20%20System.out.println%28s.substring%283%2C%207%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [1.15](../lessons/unit-1.md#115-string-manipulation)
 
 </details>
@@ -140,6 +148,8 @@ System.out.println(s.indexOf("na") + s.indexOf("x"));
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. `"banana".indexOf("na")` is 2 (first match). `indexOf("x")` is −1 (not found). 2 + (−1) = 1.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20String%20s%20%3D%20%22banana%22%3B%0A%20%20%20%20%20%20%20%20System.out.println%28s.indexOf%28%22na%22%29%20%2B%20s.indexOf%28%22x%22%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [1.15](../lessons/unit-1.md#115-string-manipulation)
 
@@ -167,6 +177,8 @@ System.out.println(b);
 
 **Answer: (B)**. Strings are immutable. `a.toUpperCase()` returns a new String, but the result is not stored, so `a` is still "java".
 
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20String%20a%20%3D%20%22java%22%3B%0A%20%20%20%20%20%20%20%20a.toUpperCase%28%29%3B%0A%20%20%20%20%20%20%20%20String%20b%20%3D%20a%20%2B%20a.length%28%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28b%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
+
 Topic: [1.15](../lessons/unit-1.md#115-string-manipulation)
 
 </details>
@@ -191,6 +203,8 @@ System.out.println(x == Integer.MIN_VALUE);
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. Adding 1 to `Integer.MAX_VALUE` overflows and wraps around to `Integer.MIN_VALUE`. No error is reported.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20int%20x%20%3D%20Integer.MAX_VALUE%3B%0A%20%20%20%20%20%20%20%20x%2B%2B%3B%0A%20%20%20%20%20%20%20%20System.out.println%28x%20%3D%3D%20Integer.MIN_VALUE%29%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [1.5](../lessons/unit-1.md#15-casting-and-range-of-variables)
 
@@ -236,6 +250,8 @@ System.out.println(r2.getArea());
 <details><summary>Show answer</summary>
 
 **Answer: (A)**. `r2` refers to the original 2×3 rectangle. Assigning a new object to `r1` does not change what `r2` refers to.
+
+▶ [Step through this code in the Java visualizer](https://pythontutor.com/visualize.html?via=ai#code=public%20class%20Demo%20%7B%0A%20%20%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20%20%20%20%20Rectangle%20r1%20%3D%20new%20Rectangle%282%2C%203%29%3B%0A%20%20%20%20%20%20%20%20Rectangle%20r2%20%3D%20r1%3B%0A%20%20%20%20%20%20%20%20r1%20%3D%20new%20Rectangle%285%2C%205%29%3B%0A%20%20%20%20%20%20%20%20System.out.println%28r2.getArea%28%29%29%3B%0A%20%20%20%20%7D%0A%7D%0A%0Aclass%20Rectangle%20%7B%0A%20%20%20%20int%20w%2C%20h%3B%0A%20%20%20%20Rectangle%28int%20w%2C%20int%20h%29%20%7B%0A%20%20%20%20%20%20%20%20this.w%20%3D%20w%3B%0A%20%20%20%20%20%20%20%20this.h%20%3D%20h%3B%0A%20%20%20%20%7D%0A%20%20%20%20int%20getArea%28%29%20%7B%0A%20%20%20%20%20%20%20%20return%20w%20*%20h%3B%0A%20%20%20%20%7D%0A%7D%0A&mode=display&py=java)
 
 Topic: [1.13](../lessons/unit-1.md#113-object-creation-and-storage-instantiation)
 
