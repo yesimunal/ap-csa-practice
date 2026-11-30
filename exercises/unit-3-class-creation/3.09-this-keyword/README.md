@@ -1,6 +1,7 @@
 # 3.09 – Point and this
 
 **Unit 3 – Class Creation** · Topics 3.9
+
 **Concepts:** `this` to refer to instance variables and the current object, passing `this`
 
 📖 **Study first:** [3.9 this Keyword](../../../lessons/unit-3.md#39-this-keyword)
@@ -24,5 +25,7 @@ java PointTest
 ```
 
 Every line prints `PASS` when your code is correct. If a line says `FAIL`, it shows what was expected and what your code returned.
+
+**Watch your code run step by step:** in Codespaces, open `PointTest.java`, click in the margin next to a line in your method to set a breakpoint (red dot), then click **Debug** above `main`. Use **Step Over** / **Step Into** and watch the variables change. See [Step through your code](../../../README.md#step-through-your-code).
 
 Stuck? Re-read the lesson, trace your code by hand with the failing input, and only then look at the reference solution in [`solutions/`](../../../solutions/unit-3-class-creation/3.09-this-keyword).
